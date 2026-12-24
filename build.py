@@ -18,6 +18,7 @@ ZIPS = ROOT / "zips"
 PREVIEWS = ROOT / "previews"
 MENU_BAR = 38
 PADDING = 18
+BANNER = ("iidx", "sdvx", "pump", "nostalgia", "maimai", "dm", "ez2")
 
 
 def png(image):
@@ -38,14 +39,24 @@ def write_zip(id, title, frames):
             archive.writestr(info, data, ZIP_DEFLATED)
 
 
-def write_preview(id, count):
+def write_gif(name, ids, count, gap=0):
     images = []
     for t in range(count):
-        alpha = frame(id, t, 3).getchannel("A")
-        image = Image.new("L", (alpha.width + 2 * PADDING, alpha.height + 2 * PADDING), MENU_BAR)
-        image.paste(255, (PADDING, PADDING), alpha)
+        alphas = [frame(id, t, 3).getchannel("A") for id in ids]
+        width = sum(alpha.width for alpha in alphas) + gap * (len(ids) - 1)
+        image = Image.new("L", (width + 2 * PADDING, alphas[0].height + 2 * PADDING), MENU_BAR)
+        x = PADDING
+        for alpha in alphas:
+            image.paste(255, (x, PADDING), alpha)
+            x += alpha.width + gap
         images.append(image)
-    images[0].save(PREVIEWS / f"{id}.gif", save_all=True, append_images=images[1:], duration=70, loop=0)
+    images[0].save(PREVIEWS / f"{name}.gif", save_all=True, append_images=images[1:], duration=70, loop=0)
+
+
+def write_banner():
+    counts = {RUNNERS[id][3] for id in BANNER}
+    assert len(counts) == 1, "banner runners must share a frame count to loop together"
+    write_gif("banner", BANNER, counts.pop(), 54)
 
 
 def build(id):
@@ -57,7 +68,7 @@ def build(id):
     still = sum(frames[i] == frames[i - 1] for i in range(count))
     assert still <= count / 4, f"{id} stands still for {still} of {count} frames"
     write_zip(id, title, frames)
-    write_preview(id, count)
+    write_gif(id, [id], count)
 
 
 if __name__ == "__main__":
@@ -65,5 +76,7 @@ if __name__ == "__main__":
         shutil.rmtree(folder, ignore_errors=True)
         folder.mkdir()
     with ProcessPoolExecutor() as pool:
+        banner = pool.submit(write_banner)
         list(pool.map(build, RUNNERS))
+        banner.result()
     print(f"Built {len(RUNNERS)} runners")

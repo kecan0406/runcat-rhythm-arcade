@@ -1,6 +1,24 @@
+<div align="center">
+
+<img src="previews/banner.gif" width="720" alt="Seven of the runners playing side by side">
+
 # RunCat Rhythm Arcade
 
-Twenty rhythm game controllers as custom runners for RunCat Neo on macOS. All of them are monochrome, so they follow the light and dark menu bar.
+**Twenty rhythm game controllers that play themselves in your macOS menu bar.**
+
+[![RunCat Neo](https://img.shields.io/badge/RunCat_Neo-App_Store-0D96F6?logo=appstore&logoColor=white)](https://apps.apple.com/us/app/runcat-neo/id6757801838)
+[![Runner Gallery](https://img.shields.io/badge/Runner_Gallery-more_runners-FF9F0A)](https://runcat-dev.github.io/RunnerGallery/)
+![macOS 26 or later](https://img.shields.io/badge/macOS-26%2B-5E5CE6?logo=apple&logoColor=white)
+![20 runners](https://img.shields.io/badge/runners-20-34C759)
+![Monochrome](https://img.shields.io/badge/style-monochrome-8E8E93)
+
+[Runners](#runners) · [Install](#install) · [Build](#build) · [Add a runner](#add-a-runner)
+
+</div>
+
+[RunCat Neo](https://github.com/runcat-dev/RunCatNeo) puts a small animation in the macOS menu bar that follows how busy your CPU is. These are custom runners for it. All of them are monochrome, so they match the light and dark menu bar.
+
+## Runners
 
 | Preview | Runner | Motion | Download |
 | --- | --- | --- | --- |
@@ -27,9 +45,18 @@ Twenty rhythm game controllers as custom runners for RunCat Neo on macOS. All of
 
 ## Install
 
-1. Download a ZIP from the table. Do not unpack it.
-2. In the RunCat Neo settings, open the Runner tab.
-3. Click the arrow next to **Add Custom Runner** and choose **Import from ZIP**.
+1. Get RunCat Neo from the [App Store](https://apps.apple.com/us/app/runcat-neo/id6757801838), or with Homebrew:
+
+   ```sh
+   brew install --cask runcat-neo
+   ```
+
+2. Download a ZIP from the table above.
+3. In the RunCat Neo settings, open the Runner tab.
+4. Click the arrow next to **Add Custom Runner** and choose **Import from ZIP**.
+
+> [!TIP]
+> Keep the ZIP packed. If Safari unpacks it for you, turn off **Open "safe" files after downloading** in its General settings.
 
 ## Build
 
