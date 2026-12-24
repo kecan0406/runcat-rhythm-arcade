@@ -26,28 +26,28 @@ This mockup shows two runners at their real size and speed. They are monochrome,
 
 ## Runners
 
-| Preview | Runner | Motion | Download |
-| --- | --- | --- | --- |
-| <img src="previews/iidx.gif" height="48" alt="beatmania IIDX runner"> | **beatmania IIDX** | Keys climb 1 to 7 and back while the turntable is scratched without a break | [iidx.zip](zips/iidx.zip?raw=true) |
-| <img src="previews/popn.gif" height="48" alt="pop'n music runner"> | **pop'n music** | Buttons run from 1 to 9 and back | [popn.zip](zips/popn.zip?raw=true) |
-| <img src="previews/sdvx.gif" height="48" alt="SOUND VOLTEX runner"> | **SOUND VOLTEX** | Knobs flick in turn over BT and FX hits | [sdvx.zip](zips/sdvx.zip?raw=true) |
-| <img src="previews/jubeat.gif" height="48" alt="jubeat runner"> | **jubeat** | Cat paws hop across the panels | [jubeat.zip](zips/jubeat.zip?raw=true) |
-| <img src="previews/gf.gif" height="48" alt="GuitarFreaks runner"> | **GuitarFreaks** | Frets change under steady picking, then the neck lifts | [gf.zip](zips/gf.zip?raw=true) |
-| <img src="previews/dm.gif" height="48" alt="DrumMania runner"> | **DrumMania** | Hi-hat, snare and pedals build to a tom roll and a cymbal | [dm.zip](zips/dm.zip?raw=true) |
-| <img src="previews/ddr.gif" height="48" alt="DanceDanceRevolution runner"> | **DanceDanceRevolution** | ↑ ↑ ↓ ↓ ← → ← → | [ddr.zip](zips/ddr.zip?raw=true) |
-| <img src="previews/nostalgia.gif" height="48" alt="NOSTALGIA runner"> | **NOSTALGIA** | Twinkle, Twinkle, Little Star | [nostalgia.zip](zips/nostalgia.zip?raw=true) |
-| <img src="previews/museca.gif" height="48" alt="MÚSECA runner"> | **MÚSECA** | Spinners are pushed, whirl once and coast to a stop | [museca.zip](zips/museca.zip?raw=true) |
-| <img src="previews/polaris.gif" height="48" alt="Polaris Chord runner"> | **Polaris Chord** | Faders slide while the keys sweep outwards | [polaris.zip](zips/polaris.zip?raw=true) |
-| <img src="previews/dancerush.gif" height="48" alt="DANCERUSH STARDOM runner"> | **DANCERUSH STARDOM** | The running man over a lit floor | [dancerush.zip](zips/dancerush.zip?raw=true) |
-| <img src="previews/reflec.gif" height="48" alt="REFLEC BEAT runner"> | **REFLEC BEAT** | Two objects rally off the walls and the judgement line | [reflec.zip](zips/reflec.zip?raw=true) |
-| <img src="previews/ongeki.gif" height="48" alt="O.N.G.E.K.I. runner"> | **O.N.G.E.K.I.** | The lever sways over buttons and wall hits | [ongeki.zip](zips/ongeki.zip?raw=true) |
-| <img src="previews/chunithm.gif" height="48" alt="CHUNITHM runner"> | **CHUNITHM** | Slides cross the keys and end in an AIR | [chunithm.zip](zips/chunithm.zip?raw=true) |
-| <img src="previews/maimai.gif" height="48" alt="maimai DX runner"> | **maimai DX** | Notes land on the eight buttons, one after another | [maimai.zip](zips/maimai.zip?raw=true) |
-| <img src="previews/taiko.gif" height="48" alt="Taiko no Tatsujin runner"> | **Taiko no Tatsujin** | Don don ka, don don ka, big don | [taiko.zip](zips/taiko.zip?raw=true) |
-| <img src="previews/ez2.gif" height="48" alt="EZ2DJ / EZ2AC runner"> | **EZ2DJ / EZ2AC** | The turntable coasts while keys turn into chords | [ez2.zip](zips/ez2.zip?raw=true) |
-| <img src="previews/pump.gif" height="48" alt="PUMP IT UP runner"> | **PUMP IT UP** | ↙ ↖ □ ↗ ↘ ↗ □ ↖ ↙, the FULL MODE command | [pump.zip](zips/pump.zip?raw=true) |
-| <img src="previews/technika.gif" height="48" alt="DJMAX TECHNIKA runner"> | **DJMAX TECHNIKA** | The timeline sweeps both rows and pops the notes | [technika.zip](zips/technika.zip?raw=true) |
-| <img src="previews/wacca.gif" height="48" alt="WACCA runner"> | **WACCA** | The big spin: a hold spirals out and the ring is chased around | [wacca.zip](zips/wacca.zip?raw=true) |
+| Preview | Runner | Download |
+| --- | --- | --- |
+| <img src="previews/iidx.gif" height="48" alt="beatmania IIDX runner"> | **beatmania IIDX** | [iidx.zip](zips/iidx.zip?raw=true) |
+| <img src="previews/popn.gif" height="48" alt="pop'n music runner"> | **pop'n music** | [popn.zip](zips/popn.zip?raw=true) |
+| <img src="previews/sdvx.gif" height="48" alt="SOUND VOLTEX runner"> | **SOUND VOLTEX** | [sdvx.zip](zips/sdvx.zip?raw=true) |
+| <img src="previews/jubeat.gif" height="48" alt="jubeat runner"> | **jubeat** | [jubeat.zip](zips/jubeat.zip?raw=true) |
+| <img src="previews/gf.gif" height="48" alt="GuitarFreaks runner"> | **GuitarFreaks** | [gf.zip](zips/gf.zip?raw=true) |
+| <img src="previews/dm.gif" height="48" alt="DrumMania runner"> | **DrumMania** | [dm.zip](zips/dm.zip?raw=true) |
+| <img src="previews/ddr.gif" height="48" alt="DanceDanceRevolution runner"> | **DanceDanceRevolution** | [ddr.zip](zips/ddr.zip?raw=true) |
+| <img src="previews/nostalgia.gif" height="48" alt="NOSTALGIA runner"> | **NOSTALGIA** | [nostalgia.zip](zips/nostalgia.zip?raw=true) |
+| <img src="previews/museca.gif" height="48" alt="MÚSECA runner"> | **MÚSECA** | [museca.zip](zips/museca.zip?raw=true) |
+| <img src="previews/polaris.gif" height="48" alt="Polaris Chord runner"> | **Polaris Chord** | [polaris.zip](zips/polaris.zip?raw=true) |
+| <img src="previews/dancerush.gif" height="48" alt="DANCERUSH STARDOM runner"> | **DANCERUSH STARDOM** | [dancerush.zip](zips/dancerush.zip?raw=true) |
+| <img src="previews/reflec.gif" height="48" alt="REFLEC BEAT runner"> | **REFLEC BEAT** | [reflec.zip](zips/reflec.zip?raw=true) |
+| <img src="previews/ongeki.gif" height="48" alt="O.N.G.E.K.I. runner"> | **O.N.G.E.K.I.** | [ongeki.zip](zips/ongeki.zip?raw=true) |
+| <img src="previews/chunithm.gif" height="48" alt="CHUNITHM runner"> | **CHUNITHM** | [chunithm.zip](zips/chunithm.zip?raw=true) |
+| <img src="previews/maimai.gif" height="48" alt="maimai DX runner"> | **maimai DX** | [maimai.zip](zips/maimai.zip?raw=true) |
+| <img src="previews/taiko.gif" height="48" alt="Taiko no Tatsujin runner"> | **Taiko no Tatsujin** | [taiko.zip](zips/taiko.zip?raw=true) |
+| <img src="previews/ez2.gif" height="48" alt="EZ2DJ / EZ2AC runner"> | **EZ2DJ / EZ2AC** | [ez2.zip](zips/ez2.zip?raw=true) |
+| <img src="previews/pump.gif" height="48" alt="PUMP IT UP runner"> | **PUMP IT UP** | [pump.zip](zips/pump.zip?raw=true) |
+| <img src="previews/technika.gif" height="48" alt="DJMAX TECHNIKA runner"> | **DJMAX TECHNIKA** | [technika.zip](zips/technika.zip?raw=true) |
+| <img src="previews/wacca.gif" height="48" alt="WACCA runner"> | **WACCA** | [wacca.zip](zips/wacca.zip?raw=true) |
 
 ## Install
 
