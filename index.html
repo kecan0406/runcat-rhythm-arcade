@@ -19,6 +19,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system
 main{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 48px}
 h1,h2,p{margin:0}
 h1{font-size:clamp(30px,4.2vw,46px);font-weight:750;line-height:1.1;letter-spacing:-.025em}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
+.star{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}
+.star:hover{background:var(--tile)}
+.star svg{fill:currentColor}
+.star span{padding-left:10px;border-left:1px solid var(--line);font-variant-numeric:tabular-nums}
 h2{font-size:22px;font-weight:700;letter-spacing:-.015em}
 a{color:var(--hit)}
 .lead{max-width:62ch;margin-top:12px;color:var(--soft);font-size:18px}
@@ -59,7 +64,10 @@ footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:v
 </head>
 <body>
 <main>
-  <h1>RunCat Rhythm Arcade</h1>
+  <div class="top">
+    <h1>RunCat Rhythm Arcade</h1>
+    <a class="star" href="https://github.com/kecan0406/runcat-rhythm-arcade"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Star on GitHub<span id="stars" hidden></span></a>
+  </div>
   <p class="lead"><a href="https://github.com/runcat-dev/RunCatNeo">RunCat Neo</a> is a free app that keeps a small cat running in your macOS menu bar, faster when your CPU is busy. Here are twenty rhythm game controllers to run in its place.</p>
   <div class="stage" id="stage">
     <div class="light"><div class="bar"><b>Finder</b><canvas class="real" role="img" aria-label="Runner at real size in a light menu bar"></canvas><span class="clock"></span></div><div class="zoom"><canvas class="big" aria-hidden="true"></canvas></div></div>
@@ -224,8 +232,19 @@ footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:v
     requestAnimationFrame(tick);
   }
 
+  // Without a count the button still works, so a failed request is left alone
+  async function stars() {
+    const response = await fetch("https://api.github.com/repos/kecan0406/runcat-rhythm-arcade").catch(() => null);
+    if (!response?.ok) return;
+    const { stargazers_count: count } = await response.json();
+    $("stars").textContent = `★ ${new Intl.NumberFormat("en-US", { notation: "compact" }).format(count)}`;
+    $("stars").setAttribute("aria-label", `${count} stars`);
+    $("stars").hidden = false;
+  }
+
   zoom();
   speed();
+  stars();
   pause();
   clock();
   setInterval(clock, 10000);
