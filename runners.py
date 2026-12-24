@@ -393,7 +393,7 @@ def wacca(c, t, n):
         c.line(*on(12, 30 * k), *on(19, 30 * k), 1.5, 0)
     c.sector(18, 18, 13.4, 18, hand - half, hand + half, 1)
     way = [i / 96 for i in range(4, 97)]
-    edge = lambda side: [on(R * 3.325 * x / (13.825 - 10.5 * x), hand - 24 * 14 * (1 - x) + side) for x in way]
+    edge = lambda side: [on(R * x / (4 - 3 * x), hand - 24 * 14 * (1 - x) + side) for x in way]
     c.poly(edge(-half) + [on(R, hand - half + half * j / 8) for j in range(1, 16)] + edge(half)[::-1], 1)
 
 
