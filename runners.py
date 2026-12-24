@@ -359,8 +359,8 @@ def pump(c, t, n):
         ox, oy = (x + 1 if fx > 0 else x + 10), (y + 2 if fy > 0 else y + 11)
         c.poly([(ox + fx * a, oy + fy * b) for a, b in PUMP_ARROW], 1 - v)
     v = press(t, n, beat[4])
-    for r, ink in ((6, 1), (4, v), (2, 1 - v)):
-        c.poly(octagon(18, 18, r, r * 0.55), ink)
+    for half, ink in ((6, 1), (4, v), (2, 1 - v)):
+        c.rect(18 - half, 18 - half, 2 * half, 2 * half, ink, half / 4)
 
 
 def technika(c, t, n):
