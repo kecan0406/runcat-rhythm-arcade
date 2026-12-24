@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RunCat Rhythm Arcade</title>
+<meta name="description" content="Twenty rhythm game controllers that play themselves in your macOS menu bar. Custom runners for RunCat Neo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RunCat Rhythm Arcade">
+<meta property="og:description" content="Twenty rhythm game controllers that play themselves in your macOS menu bar.">
+<meta property="og:url" content="https://kecan0406.github.io/runcat-rhythm-arcade/">
+<meta property="og:image" content="https://kecan0406.github.io/runcat-rhythm-arcade/previews/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="previews/wacca.gif">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f11);--ink:light-dark(#111114,#f3f3f5);--soft:light-dark(#5f6068,#a3a4ad);--line:light-dark(#dcdde2,#2c2d33);--tile:light-dark(#f2f2f4,#1b1b1f);--hit:light-dark(#0b5cff,#6ea1ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 48px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(30px,4.2vw,46px);font-weight:750;line-height:1.1;letter-spacing:-.025em}
+h2{font-size:22px;font-weight:700;letter-spacing:-.015em}
+a{color:var(--hit)}
+.lead{max-width:62ch;margin-top:12px;color:var(--soft);font-size:18px}
+.stage{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(20px,2.6vw,32px);border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.light{background:#ececee;color:#000}
+.dark{background:#1c1c1f;color:#fff}
+.bar{display:flex;align-items:center;justify-content:flex-end;gap:12px;height:28px;padding-inline:14px;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden}
+.light .bar{background:#fafafb}
+.dark .bar{background:#2e2e33}
+.bar>*{flex:none}
+.bar b{margin-right:auto}
+.zoom{display:grid;place-items:center;height:calc(36px*var(--k,4) + 72px)}
+canvas{display:block}
+.desk{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;margin-top:24px;align-items:center}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.pick h2{flex:1 1 100%;font-size:30px;line-height:1.15}
+.get,.pause{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.get{background:var(--ink);color:var(--bg)}
+.pause{border:0;background:none;color:inherit;box-shadow:inset 0 0 0 1px var(--line)}
+:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+.load{display:flex;justify-content:space-between;gap:12px}
+.load span:last-child{color:var(--soft);font-variant-numeric:tabular-nums}
+input[type=range]{display:block;width:100%;height:40px;margin:0;accent-color:var(--hit);cursor:pointer}
+.check{display:inline-flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}
+.check input{width:18px;height:18px;margin:0;accent-color:var(--hit)}
+section{margin-top:52px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:16px;--t:1.5}
+.tile{display:grid;gap:18px;justify-items:start;align-content:space-between;padding:18px 16px 14px;border:0;border-radius:14px;background:var(--tile);color:inherit;font:inherit;font-weight:600;line-height:1.3;text-align:left;cursor:pointer;touch-action:manipulation}
+.tile canvas{width:calc(var(--w)*var(--t)*1px);height:calc(36px*var(--t))}
+.tile[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+ol{margin:14px 0 0;padding-left:1.3em}
+li+li{margin-top:8px}
+code{padding:2px 7px;border-radius:6px;background:var(--tile);font:14px ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+@media(max-width:760px){.desk{grid-template-columns:minmax(0,1fr)}.bar b{display:none}}
+@media(max-width:560px){.stage{grid-template-columns:minmax(0,1fr)}.shelf{grid-template-columns:1fr 1fr;--t:1.25}.tile{padding:14px 10px 12px;font-size:14px;overflow-wrap:anywhere}.zoom{height:calc(36px*var(--k,3) + 44px)}}
+</style>
+</head>
+<body>
+<main>
+  <h1>RunCat Rhythm Arcade</h1>
+  <p class="lead"><a href="https://github.com/runcat-dev/RunCatNeo">RunCat Neo</a> is a free app that keeps a small cat running in your macOS menu bar, faster when your CPU is busy. Here are twenty rhythm game controllers to run in its place.</p>
+  <div class="stage" id="stage">
+    <div class="light"><div class="bar"><b>Finder</b><canvas class="real" role="img" aria-label="Runner at real size in a light menu bar"></canvas><span class="clock"></span></div><div class="zoom"><canvas class="big" aria-hidden="true"></canvas></div></div>
+    <div class="dark"><div class="bar"><b>Finder</b><canvas class="real" role="img" aria-label="Runner at real size in a dark menu bar"></canvas><span class="clock"></span></div><div class="zoom"><canvas class="big" aria-hidden="true"></canvas></div></div>
+  </div>
+  <div class="desk">
+    <div class="pick">
+      <h2 id="title" aria-live="polite"></h2>
+      <a class="get" id="get" download>Download ZIP</a>
+      <button class="pause" id="pause" type="button"></button>
+    </div>
+    <div>
+      <label class="load" for="cpu"><span>CPU usage <b id="percent"></b></span><span id="speed"></span></label>
+      <input id="cpu" type="range" min="0" max="100" value="35">
+      <label class="check"><input id="slow" type="checkbox">Slow down under load</label>
+    </div>
+  </div>
+  <section>
+    <h2>Pick a runner</h2>
+    <div class="shelf" id="shelf"></div>
+  </section>
+  <section>
+    <h2>Install</h2>
+    <ol>
+      <li>Get RunCat Neo from the <a href="https://apps.apple.com/us/app/runcat-neo/id6757801838">App Store</a>, or run <code>brew install --cask runcat-neo</code>. It needs macOS 26 or later.</li>
+      <li>Download a ZIP above and keep it packed.</li>
+      <li>In the RunCat Neo settings, open the Runner tab.</li>
+      <li>Click the arrow next to <b>Add Custom Runner</b>, choose <b>Import from ZIP</b>, then pick the new runner.</li>
+    </ol>
+  </section>
+  <footer>Unofficial fan project, not affiliated with RunCat or any game company. Game titles and trademarks belong to their owners. <a href="https://github.com/kecan0406/runcat-rhythm-arcade">Source on GitHub</a></footer>
+</main>
+<script src="sheets/runners.js"></script>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const all = (query) => [...document.querySelectorAll(query)];
+  const byId = Object.fromEntries(RUNNERS.map((r) => [r.id, r]));
+  const fromHash = () => byId[location.hash.slice(1)]?.id;
+  const state = { id: fromHash() ?? "iidx", playing: !matchMedia("(prefers-reduced-motion: reduce)").matches };
+  const images = new Map();
+  const views = [];
+  let phase = 0;
+  let shown = -1;
+
+  for (const r of RUNNERS) {
+    const tile = Object.assign(document.createElement("button"), { type: "button", className: "tile", id: `tile-${r.id}` });
+    tile.style.setProperty("--w", r.width);
+    const canvas = document.createElement("canvas");
+    canvas.setAttribute("aria-hidden", "true");
+    tile.append(canvas, r.title);
+    tile.addEventListener("click", () => {
+      history.replaceState(null, "", `#${r.id}`);
+      pick(r.id);
+      if ($("stage").getBoundingClientRect().bottom < 120) $("stage").scrollIntoView({ behavior: state.playing ? "smooth" : "auto" });
+    });
+    $("shelf").append(tile);
+    views.push({ el: canvas, id: () => r.id, scale: 3 });
+  }
+  for (const el of all(".real")) views.push({ el, id: () => state.id, scale: 1, css: () => 0.5 });
+  for (const el of all(".big")) views.push({ el, id: () => state.id, scale: 8, css: zoom });
+
+  function load(id, scale) {
+    const src = `sheets/${scale}x/${id}.png`;
+    if (!images.has(src)) {
+      const image = new Image();
+      image.src = src;
+      images.set(src, image.decode().then(() => image));
+    }
+    return images.get(src);
+  }
+
+  function tint(image, colour) {
+    const sheet = Object.assign(document.createElement("canvas"), { width: image.width, height: image.height });
+    const x = sheet.getContext("2d");
+    x.drawImage(image, 0, 0);
+    x.globalCompositeOperation = "source-in";
+    x.fillStyle = colour;
+    x.fillRect(0, 0, sheet.width, sheet.height);
+    return sheet;
+  }
+
+  function zoom() {
+    const ratio = devicePixelRatio || 1;
+    const k = Math.max(2, Math.min(5, Math.floor((($("stage").firstElementChild.clientWidth - 32) / 100) * ratio) / ratio));
+    $("stage").style.setProperty("--k", k);
+    return k;
+  }
+
+  function size(view) {
+    if (!view.css || !view.runner) return;
+    const k = view.css();
+    Object.assign(view.el.style, { width: `${view.runner.width * k}px`, height: `${36 * k}px` });
+  }
+
+  async function dress(view) {
+    const id = view.id();
+    const image = await load(id, view.scale);
+    if (id !== view.id()) return;
+    const colour = getComputedStyle(view.el).color;
+    if (view.runner?.id !== id || view.colour !== colour) {
+      Object.assign(view, { runner: byId[id], colour, sheet: tint(image, colour) });
+      Object.assign(view.el, { width: view.runner.width * view.scale, height: 36 * view.scale });
+      size(view);
+    }
+    paint();
+  }
+
+  function paint() {
+    shown = Math.floor(phase);
+    for (const { el, sheet, runner } of views) {
+      if (!sheet) continue;
+      const x = el.getContext("2d");
+      x.clearRect(0, 0, el.width, el.height);
+      x.drawImage(sheet, 0, -(shown % runner.count) * el.height);
+    }
+  }
+
+  // The same speeds as the app: 2 fps for every 5% of CPU
+  function fps() {
+    const load = Math.max(1, Math.min(20, $("cpu").value / 5));
+    return $("slow").checked ? 21 - load : 2 * load;
+  }
+
+  function speed() {
+    $("percent").textContent = `${$("cpu").value}%`;
+    $("speed").textContent = `${Math.round(fps() * 10) / 10} fps`;
+  }
+
+  function pause() {
+    $("pause").textContent = state.playing ? "Pause" : "Play";
+  }
+
+  function pick(id) {
+    state.id = id;
+    $("title").textContent = byId[id].title;
+    $("get").href = `zips/${id}.zip`;
+    for (const tile of all(".tile")) tile.setAttribute("aria-pressed", tile.id === `tile-${id}`);
+    views.forEach(dress);
+  }
+
+  function clock() {
+    const text = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" }).format(new Date());
+    for (const el of all(".clock")) el.textContent = text;
+  }
+
+  $("pause").addEventListener("click", () => {
+    state.playing = !state.playing;
+    pause();
+  });
+  $("cpu").addEventListener("input", speed);
+  $("slow").addEventListener("change", speed);
+  addEventListener("hashchange", () => fromHash() && pick(fromHash()));
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => views.forEach(dress));
+  new ResizeObserver(() => views.forEach(size)).observe($("stage"));
+
+  let last = performance.now();
+  function tick(now) {
+    if (state.playing) phase += (Math.min(200, now - last) / 1000) * fps();
+    last = now;
+    if (Math.floor(phase) !== shown) paint();
+    requestAnimationFrame(tick);
+  }
+
+  zoom();
+  speed();
+  pause();
+  clock();
+  setInterval(clock, 10000);
+  pick(state.id);
+  requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

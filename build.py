@@ -9,12 +9,16 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from PIL import Image
+
 from demo import write_banner, write_gif, write_menu_bar, write_social
 from runners import RUNNERS, frame
 
 ROOT = Path(__file__).parent
 ZIPS = ROOT / "zips"
 PREVIEWS = ROOT / "previews"
+SHEETS = ROOT / "sheets"
+SCALES = (1, 3, 8)
 
 
 def png(image):
@@ -35,6 +39,21 @@ def write_zip(id, title, frames):
             archive.writestr(info, data, ZIP_DEFLATED)
 
 
+def write_sheets(id, width, count):
+    for scale in SCALES:
+        sheet = Image.new("RGBA", (width * scale, 36 * scale * count))
+        for t in range(count):
+            sheet.paste(frame(id, t, scale), (0, 36 * scale * t))
+        sheet.save(SHEETS / f"{scale}x" / f"{id}.png", optimize=True)
+
+
+def write_index():
+    keys = ("id", "title", "width", "count")
+    rows = [dict(zip(keys, (id, title, width, count))) for id, (title, _, width, count) in RUNNERS.items()]
+    lines = ",\n".join("  " + json.dumps(row, ensure_ascii=False) for row in rows)
+    (SHEETS / "runners.js").write_text(f"const RUNNERS = [\n{lines},\n];\n")
+
+
 def build(id):
     title, _, width, count = RUNNERS[id]
     assert 10 <= width <= 100 and 2 <= count <= 30, id
@@ -45,12 +64,16 @@ def build(id):
     assert still <= count / 4, f"{id} stands still for {still} of {count} frames"
     write_zip(id, title, frames)
     write_gif(PREVIEWS / f"{id}.gif", [id], count)
+    write_sheets(id, width, count)
 
 
 if __name__ == "__main__":
-    for folder in (ZIPS, PREVIEWS):
+    for folder in (ZIPS, PREVIEWS, SHEETS):
         shutil.rmtree(folder, ignore_errors=True)
         folder.mkdir()
+    for scale in SCALES:
+        (SHEETS / f"{scale}x").mkdir()
+    write_index()
     with ProcessPoolExecutor() as pool:
         extras = [
             pool.submit(write_banner, PREVIEWS / "banner.gif"),

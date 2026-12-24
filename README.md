@@ -6,6 +6,7 @@
 
 **Twenty rhythm game controllers that play themselves in your macOS menu bar.**
 
+[![Live demo](https://img.shields.io/badge/Live_demo-try_it-FF2D55)](https://kecan0406.github.io/runcat-rhythm-arcade/)
 [![RunCat Neo](https://img.shields.io/badge/RunCat_Neo-App_Store-0D96F6?logo=appstore&logoColor=white)](https://apps.apple.com/us/app/runcat-neo/id6757801838)
 [![Runner Gallery](https://img.shields.io/badge/Runner_Gallery-more_runners-FF9F0A)](https://runcat-dev.github.io/RunnerGallery/)
 ![macOS 26 or later](https://img.shields.io/badge/macOS-26%2B-5E5CE6?logo=apple&logoColor=white)
@@ -22,7 +23,7 @@
 
 <img src="previews/menu-bar.gif" width="720" alt="Mockup of a light and a dark menu bar where the runners speed up as CPU usage rises">
 
-This mockup shows two runners at their real size and speed. They are monochrome, so they match both the light and the dark menu bar.
+This mockup shows two runners at their real size and speed. They are monochrome, so they match both the light and the dark menu bar. Try all twenty in the [live demo](https://kecan0406.github.io/runcat-rhythm-arcade/).
 
 ## Runners
 
@@ -73,11 +74,12 @@ Requires [uv](https://docs.astral.sh/uv/).
 uv run build.py
 ```
 
-This redraws every runner and rewrites `zips/` and `previews/`.
+This redraws every runner and rewrites `zips/`, `previews/` and `sheets/`.
 
 - `runners.py`: one drawing function per controller, plus its title, width and frame count
 - `kit.py`: the canvas, easing and shape helpers
 - `demo.py`: the pictures in this README
+- `index.html`: the live demo, drawn from `sheets/`
 - `build.py`: checks the RunCat Neo limits and writes the files
 
 ## Add a runner
